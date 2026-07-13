@@ -1,13 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { usePoker } from '@/hooks/usePoker'
 import { useRoomStats } from '@/hooks/useRoomStats'
 import { JoinForm } from '@/app/_components/join-form/join-form'
 import { PokerRoom } from '@/app/_components/poker-room/poker-room'
 
-export default function PokerHome() {
+function PokerContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -121,5 +121,19 @@ export default function PokerHome() {
       onFinalScoreChange={setFinalScore}
       onSaveToHistory={handleSaveToHistory}
     />
+  )
+}
+
+export default function PokerHome() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen flex-col items-center justify-center bg-slate-950 text-slate-400">
+          <p className="animate-pulse text-sm">Carregando Scrum Poker...</p>
+        </main>
+      }
+    >
+      <PokerContent />
+    </Suspense>
   )
 }
