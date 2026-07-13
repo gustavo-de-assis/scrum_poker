@@ -29,7 +29,7 @@ export interface FormattedRoom {
   history: HistoryTask[]
 }
 
-const SOCKET_URL = 'http://localhost:4000'
+const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL
 
 export function usePoker(roomId: string, name: string, isSpectator: boolean) {
   const socketRef = useRef<Socket | null>(null)
